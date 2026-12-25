@@ -126,7 +126,7 @@ function frame() {
   else if (last && hot) last.type === 'launch'
     ? show(last.t60 ? '0 to 60 mph' : '0 to 30 mph', (last.t60 || last.t30).toFixed(1) + ' s', last.t60 ? `0 to 30 mph in ${last.t30.toFixed(1)} s` : pace)
     : show(NAME[last.type] + ', highest angle', deg(last.angle), facts(last).filter(x => x !== deg(last.angle)).join('   '));
-  else show('Angle', engine?.calibrated ? deg(Math.abs(engine.pitch) < 3 ? 0 : Math.abs(engine.pitch)) : '–', pace);
+  else { const ang = engine?.calibrated ? Math.abs(engine.pitch) : engine?.tilt; show('Angle', ang == null ? '–' : deg(ang < 3 ? 0 : ang), pace); }
   put($('sp'), v); put($('spu'), u.vn);
   put($('rec'), !k && last && hot && last.rec.length ? 'New record: ' + last.rec.join(', ') : '');
   put($('status'), bad || (demo ? 'Demo ride with simulated sensors' : !live ? 'Sensors are off' : acc == null ? 'Finding GPS' : acc > 40 ? 'Weak GPS signal' : !engine.calibrated ? 'Pull away and brake once in a straight line to set forward' : 'Watching'));

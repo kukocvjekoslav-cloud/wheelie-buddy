@@ -33,6 +33,8 @@ class Engine {
     this.stillSince = null; this.base = 0; this.warm = 0; this.pitch = 0; this.gyroPitch = 0;
   }
   get calibrated() { return !!this.f0; }
+  // How far the phone has tipped from where it started, in degrees. Works before forward is known.
+  get tilt() { return this.u && this.u0 ? Math.acos(Math.min(1, Math.max(-1, dot(this.u, this.u0)))) * DEG : null; }
   get cal() { return this.f0 ? { u0: this.u0, f0: this.f0 } : null; }
 
   imu({ t, a, w }) {
