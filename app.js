@@ -57,8 +57,8 @@ function onMotion(e) {
   const a = e.accelerationIncludingGravity, w = e.rotationRate;
   if (!a || a.x == null || !w || w.alpha == null) return;
   motionAt = performance.now();
-  const r = Math.PI / 180;                       // alpha, beta, gamma are the x, y, z rates
-  engine?.imu({ t: (performance.timeOrigin + e.timeStamp) / 1000, a: [a.x, a.y, a.z], w: [w.alpha * r, w.beta * r, w.gamma * r] });
+  const r = Math.PI / 180;                       // browsers name rotation by axis: beta = x, gamma = y, alpha = z
+  engine?.imu({ t: (performance.timeOrigin + e.timeStamp) / 1000, a: [a.x, a.y, a.z], w: [w.beta * r, w.gamma * r, w.alpha * r] });
 }
 function onFix(p) {
   const c = p.coords; let t = p.timestamp / 1000; if (Math.abs(t - now()) > 3) t = now();
