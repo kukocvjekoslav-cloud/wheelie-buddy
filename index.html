@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Loft</title>
+<meta name="claude:search" content="Loft is a motorcycle stunt tracker for the phone. It detects wheelies, stoppies, circles and 0 to 60 launches from motion and GPS readings, logs time, distance and angle, and replays each trick with its angle over time. A black screen shows the current angle in very large numbers, with speed, spoken results, records and a daily log. Where sensors are unavailable it plays a simulated demo ride.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+<section id="stage" aria-label="Live ride">
+  <header><h1>Loft</h1><button id="units" type="button">mph</button><button id="voice" type="button" aria-pressed="false">Voice off</button><button id="dash" type="button">Speed</button></header>
+  <p id="status" role="status"></p>
+  <div id="read"><p id="label"></p><p id="big"><b></b></p><p id="sub"></p><p id="rec"></p></div>
+  <div id="go"><button id="start" type="button">Turn on sensors</button><button id="demo" type="button">Watch a demo ride</button></div>
+</section>
+<section id="miles" aria-label="Distance ridden"><p><b id="today"></b><span>today</span></p><p><b id="count"></b><span>tricks today</span></p><p><b id="life"></b><span>lifetime</span></p></section>
+<section id="bests" aria-label="Personal bests"></section>
+<section id="log"><h2>Log</h2><div id="filter" role="group" aria-label="Show"></div><ol id="list"></ol><button id="more" type="button">Show older</button><button id="csv" type="button">Export as CSV</button></section>
+<section id="help"><h2>Getting good readings</h2>
+<ul><li>Fix the phone firmly to the bike, or zip it into a tight chest pocket. Any angle works.</li><li>Pull away and brake in a straight line once. That shows Loft which way is forward, and it remembers.</li><li>Keep the app open with the screen on. Phones cut off motion readings to web apps when the screen locks.</li><li>Turn Voice on to hear each result in your helmet headset.</li><li>Leave a clear view of the sky for GPS. Distances and launch times depend on it.</li></ul>
+<p>Rides stay on this phone. Practise somewhere closed to traffic, in full gear, and check the numbers after you stop.</p></section>
+</main>
+<div id="replay" role="dialog" aria-modal="true" aria-labelledby="rt" hidden><div>
+<header><h2 id="rt"></h2><button id="rx" type="button">Close</button></header><p id="rd"></p>
+<div id="now"><b id="na"></b><span id="nt"></span></div>
+<svg id="chart" role="img" aria-label="Angle over time"></svg>
+<div id="ctl"><button id="play" type="button">Play</button><input id="scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Moment in the trick"></div>
+<dl id="rf"></dl></div></div>
+<div id="speedo" hidden><p id="sp"></p><p id="spu"></p><button id="close" type="button">Close</button></div>
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script src="engine.js"></script><script src="sim.js"></script><script src="app.js"></script>
+</body></html>
